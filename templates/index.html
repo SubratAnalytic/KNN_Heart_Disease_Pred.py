@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f4f8;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #24476b;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #24476b;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Heart Disease Prediction</h2>
+
+    <form method="POST">
+
+        {% for field in fields %}
+
+            <label>{{ field.label }}</label>
+
+            {% if field.options %}
+                <select name="{{ field.name }}" required>
+                    <option value="">Select</option>
+                    {% for value, label in field.options %}
+                        <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            {% else %}
+                <input
+                    type="number"
+                    step="any"
+                    name="{{ field.name }}"
+                    required
+                >
+            {% endif %}
+
+        {% endfor %}
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if result %}
+        <div class="result">{{ result }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="result">{{ error }}</div>
+    {% endif %}
+
+</div>
+</body>
+</html>
